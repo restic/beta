@@ -2,7 +2,6 @@ package main
 
 import (
 	"fmt"
-	"io/ioutil"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -72,7 +71,7 @@ func getVersionFromGit(repodir string) string {
 }
 
 func readCurrentCommit(commitfile string) (string, error) {
-	buf, err := ioutil.ReadFile(commitfile)
+	buf, err := os.ReadFile(commitfile)
 	if os.IsNotExist(err) {
 		return "", nil
 	}
@@ -85,7 +84,7 @@ func readCurrentCommit(commitfile string) (string, error) {
 }
 
 func writeCurrentCommit(commitfile, commit string) error {
-	return ioutil.WriteFile(commitfile, []byte(commit), 0600)
+	return os.WriteFile(commitfile, []byte(commit), 0600)
 }
 
 // BuildTarget specifies an OS/architecture pair for compilation.
